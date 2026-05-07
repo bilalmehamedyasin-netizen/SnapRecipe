@@ -1,6 +1,7 @@
 #  SnapRecipe
 
-**SnapRecipe** is a modern Android application that transforms your food photography into culinary inspiration. Using the power of Gemini AI, it analyzes your food images to instantly generate detailed recipes, including ingredients, step-by-step instructions, and creative variations.
+**SnapRecipe** is a modern Android application that transforms your food 
+photography into culinary inspiration. Using the power of Gemini AI, it analyzes your food images to instantly generate detailed recipes, including ingredients, step-by-step instructions, and creative variations.
 
 [![Kotlin](https://img.shields.io/badge/Kotlin-2.0.21-blue.svg?style=flat&logo=kotlin)](https://kotlinlang.org)
 [![Android](https://img.shields.io/badge/Platform-Android-green.svg?style=flat&logo=android)](https://www.android.com)
@@ -11,16 +12,16 @@
 ##  Features
 
 -  **Smart Analysis**: Take a photo or upload an image of any dish to get an instant recipe.
--  **AI-Powered**: Leverages the Gemini 1.5 Flash model for high-accuracy dish identification and recipe generation.
+-  **AI-Powered**: Leverages the Gemini 3.0 Flash model for high-accuracy dish identification and recipe generation.
 -  **Multilingual Support**: Generate recipes in English, Swahili, French, or Spanish.
 -  **Pro Chef Insights**: Get exact quantities, clear instructions, and expert variations for every dish.
 -  **Modern UI**: A sleek, dark-themed interface built entirely with Jetpack Compose and Material 3.
 
 ##  Screenshots
 
-| Home & Selection | Recipe Result |
-| :---: | :---: |
-| *[Add Screenshot 1]* | *[Add Screenshot 2]* |
+|                  Home & Selection                  |                     Recipe Result                     |
+|:--------------------------------------------------:|:-----------------------------------------------------:|
+| <img src="screenshots/home_screen.jpg" width="250"> | <img src="screenshots/result_screen.jpg" width="250"> |
 
 ---
 

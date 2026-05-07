@@ -15,12 +15,14 @@ class MainViewModel : ViewModel() {
     var uiState by mutableStateOf("Idle")
         private set
 
+    var selectedLanguage by mutableStateOf("English")
+
     fun analyze(base64: String) {
         uiState = "Loading..."
 
         viewModelScope.launch {
             try {
-                val result = repository.analyzeImage(base64)
+                val result = repository.analyzeImage(base64, selectedLanguage)
                 uiState = result
             } catch (e: Exception) {
                 uiState = "Error: ${e.message}"

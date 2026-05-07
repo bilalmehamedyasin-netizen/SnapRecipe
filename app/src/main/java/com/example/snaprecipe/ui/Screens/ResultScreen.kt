@@ -43,6 +43,8 @@ import com.example.snaprecipe.R
 @Composable
 fun ResultScreen(
 	resultText: String,
+	selectedLanguage: String,
+	onLanguageChange: (String) -> Unit,
 	modifier: Modifier = Modifier,
 	onTakePhoto: () -> Unit = {},
 	onUploadImage: () -> Unit = {}
@@ -59,7 +61,6 @@ fun ResultScreen(
 	val mutedText = Color(0xFFF1D99F)
 	val languages = listOf("English", "Swahili", "French", "Spanish")
 
-	var selectedLanguage by remember { mutableStateOf(languages.first()) }
 	var expanded by remember { mutableStateOf(false) }
 
 	Box(
@@ -78,39 +79,27 @@ fun ResultScreen(
 		) {
 			Row(
 				modifier = Modifier.fillMaxWidth(),
-				horizontalArrangement = Arrangement.SpaceBetween,
 				verticalAlignment = Alignment.CenterVertically
 			) {
-				Row(
-					verticalAlignment = Alignment.CenterVertically
+				Surface(
+					shape = RoundedCornerShape(10.dp),
+					color = Color(0xFF2B1D0A)
 				) {
-					Surface(
-						shape = RoundedCornerShape(10.dp),
-						color = Color(0xFF2B1D0A)
-					) {
-						Icon(
-							painter = painterResource(id = R.drawable.ic_launcher_foreground),
-							contentDescription = "Snap a Recipe logo",
-							tint = brandColor,
-							modifier = Modifier
-								.size(40.dp)
-								.padding(5.dp)
-						)
-					}
-					Spacer(modifier = Modifier.size(10.dp))
-					Text(
-						text = "SNAP A RECIPE",
-						color = brandColor,
-						fontWeight = FontWeight.Bold,
-						fontSize = 14.sp
+					Icon(
+						painter = painterResource(id = R.drawable.ic_launcher_foreground),
+						contentDescription = "Snap a Recipe logo",
+						tint = brandColor,
+						modifier = Modifier
+							.size(40.dp)
+							.padding(5.dp)
 					)
 				}
-
+				Spacer(modifier = Modifier.size(10.dp))
 				Text(
-					text = "Sign Out",
-					color = mutedText,
-					fontSize = 14.sp,
-					fontWeight = FontWeight.Medium
+					text = "SNAP A RECIPE",
+					color = brandColor,
+					fontWeight = FontWeight.Bold,
+					fontSize = 14.sp
 				)
 			}
 
@@ -197,7 +186,7 @@ fun ResultScreen(
 								DropdownMenuItem(
 									text = { Text(language) },
 									onClick = {
-										selectedLanguage = language
+										onLanguageChange(language)
 										expanded = false
 									}
 								)

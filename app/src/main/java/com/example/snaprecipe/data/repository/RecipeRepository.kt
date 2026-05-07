@@ -4,24 +4,18 @@ import com.example.snaprecipe.data.remote.RetrofitClient
 import com.example.snaprecipe.utils.Constants
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.RequestBody.Companion.toRequestBody
+import org.json.JSONObject
 
 class RecipeRepository {
 
-    suspend fun analyzeImage(base64Image: String): String {
+    suspend fun analyzeImage(base64Image: String, language: String): String {
 
         val json = """
         {
           "contents": [{
             "parts": [
               {
-                "text": "
-                You are a professional chef.
-
-1. Identify the dish
-2. List ingredients with exact quantities
-3. Provide clear step-by-step instructions
-4. Suggest 1 variation.
-"
+                "text": "You are a professional chef. Identify the dish, list ingredients with exact quantities, provide clear step-by-step instructions, and suggest 1 variation. Please provide the entire response in $language."
               },
               {
                 "inline_data": {
@@ -32,15 +26,32 @@ class RecipeRepository {
             ]
           }]
         }
-        """
+        """.trimIndent()
 
         val body = json.toRequestBody("application/json".toMediaType())
 
-        val response = RetrofitClient.api.analyzeImage(
-            Constants.API_KEY,
-            body
-        )
+        return try {
+            val response = RetrofitClient.api.analyzeImage(
+                Constants.API_KEY,
+                body
+            )
 
-        return response.body()?.string() ?: "No response"
+            if (response.isSuccessful) {
+                val responseBody = response.body()?.string()
+                if (responseBody != null) {
+                    val jsonObject = JSONObject(responseBody)
+                    val candidates = jsonObject.getJSONArray("candidates")
+                    val content = candidates.getJSONObject(0).getJSONObject("content")
+                    val parts = content.getJSONArray("parts")
+                    parts.getJSONObject(0).getString("text")
+                } else {
+                    "Error: Empty response"
+                }
+            } else {
+                "Error: ${response.code()} ${response.message()}\n${response.errorBody()?.string()}"
+            }
+        } catch (e: Exception) {
+            "Error: ${e.localizedMessage}"
+        }
     }
 }
